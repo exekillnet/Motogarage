@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTO GARAGE PRO — Neon Edition</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto+Mono:wght@400;700&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-purple: #b026ff;
+            --neon-pink: #ff2d95;
+            --neon-green: #39ff14;
+            --bg-dark: #05050a;
+            --bg-panel: rgba(15, 15, 25, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(176, 38, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.15) 0%, transparent 40%);
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Сетка на фоне */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* === HERO === */
+        .hero {
+            position: relative;
+            padding: 120px 20px 80px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            z-index: -1;
+            animation: float 6s ease-in-out infinite;
+        }
+        .orb-1 { width: 300px; height: 300px; background: var(--neon-purple); top: 10%; left: 10%; }
+        .orb-2 { width: 400px; height: 400px; background: var(--neon-cyan); bottom: 10%; right: 10%; animation-delay: 2s; }
+        .orb-3 { width: 250px; height: 250px; background: var(--neon-pink); top: 40%; left: 60%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 8vw, 90px);
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(176, 38, 255, 0.7));
+            margin-bottom: 20px;
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(176, 38, 255, 0.7)); }
+            50% { filter: drop-shadow(0 0 40px rgba(0, 240, 255, 0.9)); }
+        }
+
+        .hero .subtitle {
+            font-size: clamp(16px, 2vw, 22px);
+            color: #a0a0b0;
+            margin-bottom: 40px;
+            font-weight: 400;
+            max-width: 600px;
+        }
+
+        /* Инфо о разрабах */
+        .dev-info {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 50px;
+            background: var(--bg-panel);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 25px 40px;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+        }
+        .dev-item { text-align: center; }
+        .dev-item .role { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--neon-cyan); margin-bottom: 5px; }
+        .dev-item .name { font-size: 18px; font-weight: 700; color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+
+        /* Кнопка скачивания */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
+            color: #000;
+            font-family: 'Montserrat', sans-serif;
+            padding: 20px 60px;
+            font-size: 22px;
+            font-weight: 900;
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4), inset 0 0 20px rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        .download-btn:hover::before { left: 100%; }
+        .download-btn:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(0, 240, 255, 0.8); }
+
+        /* === СЕКЦИИ === */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .section-title {
+            text-align: center;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 60px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px; left: 50%;
+            transform: translateX(-50%);
+            width: 80px; height: 4px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            border-radius: 2px;
+            box-shadow: 0 0 15px var(--neon-cyan);
+        }
+
+        /* === ФИЧИ === */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .feature-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 35px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 240, 255, 0.4);
+            box-shadow: 0 10px 40px rgba(176, 38, 255, 0.3), 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+        .feature-card:hover::before { opacity: 1; }
+        
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.6));
+            display: inline-block;
+        }
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .feature-card p { color: #9090a0; font-size: 14px; }
+
+        /* === СКРИНШОТЫ === */
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .screenshot {
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #1a1a2e 0%, #0a0a15 100%);
+            border: 1px solid var(--border-glass);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #505060;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .screenshot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 15px;
+            box-shadow: inset 0 0 30px rgba(0, 240, 255, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .screenshot:hover {
+            border-color: var(--neon-cyan);
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+        .screenshot:hover::after { opacity: 1; }
+
+        /* === ИНСТРУКЦИЯ === */
+        .instructions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .step-card {
+            background: var(--bg-panel);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 25px 30px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 25px rgba(176, 38, 255, 0.2);
+        }
+        .step-num {
+            font-size: 42px;
+            font-weight: 900;
+            line-height: 1;
+            background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            min-width: 60px;
+            filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5));
+        }
+        .step-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+        .step-info p { color: #9090a0; font-size: 14px; }
+
+        /* === ФУТЕР === */
+        footer {
+            padding: 50px 20px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid var(--border-glass);
+            margin-top: 60px;
+        }
+        footer .footer-devs {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+        footer .footer-dev .role { color: var(--neon-pink); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+        footer .footer-dev .name { color: #fff; font-weight: 700; font-size: 16px; }
+        footer .copyright { color: #505060; font-size: 13px; }
+
+        /* Адаптив */
+        @media (max-width: 768px) {
+            .hero { padding: 100px 20px 60px; }
+            .dev-info { flex-direction: column; gap: 20px; padding: 20px; }
+            .download-btn { padding: 18px 40px; font-size: 18px; }
+            section { padding: 60px 20px; }
+            .feature-card { padding: 25px 20px; }
+            .step-card { padding: 20px; flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+
+        <h1>MOTO GARAGE PRO</h1>
+        <p class="subtitle">Неоновые мотогонки, реалистичный тюнинг и экстремальный стант в твоём телефоне.</p>
+        
+        <div class="dev-info">
+            <div class="dev-item">
+                <div class="role">Разработчик</div>
+                <div class="name">Александр Валедновский</div>
+            </div>
+            <div class="dev-item">
+                <div class="role">Тестировщик</div>
+                <div class="name">Александр Iiee technology</div>
+            </div>
+        </div>
+
+        <a href="MotoGaragePro.apk" class="download-btn" download>⬇ СКАЧАТЬ APK</a>
+    </header>
+
+    <!-- ФИЧИ -->
+    <section id="features">
+        <h2 class="section-title">Что в игре</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏍️</div>
+                <h3>8 мотоциклов</h3>
+                <p>От кроссовых Yamaha и KTM до спортивных Ducati и BMW. Включая электро-Surron.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔧</div>
+                <h3>Тюнинг и покраска</h3>
+                <p>Прокачивай двигатель, карбюратор, выхлоп и подвеску. Меняй цвет байка в один клик.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Режим доставки</h3>
+                <p>Вози груз по городу, уклоняйся от полиции и препятствий. Сохрани груз — получи бонус.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>Стант-режим</h3>
+                <p>Зажимай STUNT на скорости и делай вилли. За трюки платят гайки.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <h3>Реальные звуки</h3>
+                <p>Рёв двигателя, отстрелы выхлопа и фанфары на финише.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💾</div>
+                <h3>Сохранение</h3>
+                <p>Прогресс сохраняется автоматически. Возвращайся и продолжай с того же места.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- СКРИНШОТЫ -->
+    <section id="screenshots">
+        <h2 class="section-title">Скриншоты</h2>
+        <div class="screenshots-grid">
+            <div class="screenshot">Главное меню</div>
+            <div class="screenshot">Гараж</div>
+            <div class="screenshot">Езда</div>
+            <div class="screenshot">Доставка</div>
+            <div class="screenshot">Стант</div>
+            <div class="screenshot">Магазин</div>
+        </div>
+    </section>
+
+    <!-- ИНСТРУКЦИЯ -->
+    <section id="instructions">
+        <h2 class="section-title">Как установить</h2>
+        <div class="instructions-list">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <div class="step-info">
+                    <h3>Скачай файл</h3>
+                    <p>Нажми на кнопку «Скачать APK» выше. Файл загрузится на твой телефон.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <div class="step-info">
+                    <h3>Разреши установку</h3>
+                    <p>В настройках телефона разреши установку из неизвестных источников для браузера или файлового менеджера.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <div class="step-info">
+                    <h3>Установи</h3>
+                    <p>Открой скачанный APK-файл и нажми «Установить». Игра появится на рабочем столе.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">04</div>
+                <div class="step-info">
+                    <h3>Играй!</h3>
+                    <p>Запусти игру, выбери язык, создай профиль и погнали! 🏍️💨</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="footer-devs">
+            <div class="footer-dev">
+                <div class="role">Разработчик</div>
+                <div class="name">Александр Валедновский</div>
+            </div>
+            <div class="footer-dev">
+                <div class="role">Тестировщик</div>
+                <div class="name">Александр Iiee technology</div>
+            </div>
+        </div>
+        <p class="copyright">© 2025 Moto Garage Pro. Все права защищены.</p>
+    </footer>
+
+</body>
+</html>
